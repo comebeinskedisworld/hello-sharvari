@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hello, Sharvari 🌙</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    .card {
+      text-align: center;
+      padding: 40px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      animation: float 3s ease-in-out infinite;
+      cursor: pointer;
+      max-width: 300px;
+      transition: opacity 0.5s ease;
+    }
+
+    h1 {
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    span {
+      color: #ffb6c1;
+      font-weight: 600;
+    }
+
+    p {
+      opacity: 0.85;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    small {
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" onclick="nextSlide()">
+  <div id="content">
+    <h1>Hello, <span>Sharvari</span></h1>
+    <p>
+      If beauty were code,<br>
+      you’d be the logic that never fails.
+    </p>
+    <small>tap once</small>
+  </div>
+</div>
+
+<script>
+  let step = 0;
+  const content = document.getElementById("content");
+
+  function nextSlide() {
+    step++;
+
+    if (step === 1) {
+      content.innerHTML = `
+        <p>
+          Some people are easy to notice.<br>
+          Some are easy to forget.
+        </p>
+        <small>tap again</small>
+      `;
+    }
+
+    else if (step === 2) {
+      content.innerHTML = `
+        <p>
+          You’re neither.<br><br>
+          That’s all.
+        </p>
+        <small>— written once, remembered quietly</small>
+      `;
+    }
+  }
+</script>
+
+</body>
+</html>
