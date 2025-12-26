@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You, Sharvari</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow: hidden;
+  }
+
+  .card {
+    width: 85%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(255,255,255,0.15);
+    text-align: center;
+    animation: fade 1s ease;
+  }
+
+  .hint {
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0.7;
+  }
+
+  button {
+    margin-top: 30px;
+    padding: 12px 28px;
+    border-radius: 25px;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.05);
+  }
+
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="content">
+  <h2>Hey Sharvari 🌙</h2>
+  <p>
+    This is small.  
+    But intentional.
+  </p>
+  <div class="hint">tap once</div>
+  <button onclick="next()">Continue</button>
+</div>
+
+<script>
+let step = 0;
+
+function next() {
+  const content = document.getElementById("content");
+
+  if (step === 0) {
+    content.innerHTML = `
+      <h2>Quick question</h2>
+      <p>
+        Have you ever noticed how  
+        some people make conversations feel… easy?
+      </p>
+      <div class="hint">tap again</div>
+      <button onclick="next()">Hmm</button>
+    `;
+  }
+
+  else if (step === 1) {
+    content.innerHTML = `
+      <h2>I noticed something</h2>
+      <p>
+        You talk the same way.  
+        Calm. Natural.  
+        Like you’re exactly where you should be.
+      </p>
+      <div class="hint">one more tap</div>
+      <button onclick="next()">Okay</button>
+    `;
+  }
+
+  else if (step === 2) {
+    content.innerHTML = `
+      <h2>So here’s the truth</h2>
+      <p>
+        I didn’t make this to impress you.  
+        I made it because  
+        I wanted you to pause… just for a moment.
+      </p>
+      <div class="hint">final tap</div>
+      <button onclick="next()">Tell me</button>
+    `;
+  }
+
+  else if (step === 3) {
+    content.innerHTML = `
+      <h2>Sharvari 💫</h2>
+      <p>
+        I like you.  
+        Not loudly.  
+        Not dramatically.
+      </p>
+      <p>
+        Just enough to want to know you better.
+      </p>
+      <p style="margin-top:20px; font-size:18px;">
+        Would you like to go out with me sometime?
+      </p>
+    `;
+  }
+
+  step++;
+}
+</script>
+
+</body>
+</html>
